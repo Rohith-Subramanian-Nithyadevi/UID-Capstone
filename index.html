@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html>  
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carpe & Vincit</title>
+    <link rel="icon" type="img" href="images/favicon3.png">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    
+</head>
+<body class="">
+        <header>
+            <img class="logo" src="images/logo.png" alt="logo"/>
+            <nav>
+                <ul id="nav-links">
+                    <li><a href="#" onclick="scrollToSection('home'); return false;">Home</a></li>
+                    <li><a href="#" onclick="scrollToSection('man'); return false;">Man</a></li>
+                    <li><a href="#" onclick="scrollToSection('woman'); return false;">Woman</a></li>
+                    <li><a href="#" onclick="scrollToSection('essential'); return false;">Essentials</a></li>
+                    <li><a href="#" onclick="scrollToSection('footer'); return false;">Contact</a></li>
+                    <div class="icon-cart">
+                        <li><a><img class="icon" src="svg/cart.svg" alt="cart"></a></li>
+                        <span>0</span>
+                    </div>
+                    <a href=""onclick="scrollToSection('home');return false;" class="profile-link"><li class="login" ><img class="icon" src="svg/profile.svg" alt="profile"></li></a>
+                    <li class="mobile-close">
+                        <i id="close" style="display:none;"><img class="icon" src="svg/close.svg" alt="close"></i>
+                    </li>
+                </ul>
+            </nav>
+            <div id="mobile">
+                <i id="bar"><img class="icon" src="svg/menu.svg" alt="menu"></i>
+            </div>
+        </header>
+    <div class="cartTab">
+        <h1>Shopping Cart</h1>
+        <div class="listCart">
+            
+        </div>
+        <div class="btn">
+            <button class="close">Close</button>
+            <button class="checkout">Checkout</button>
+        </div>
+    </div>
+    <div class="checkout-modal">
+        <div class="checkout-content">
+            <span class="checkout-close">&times;</span>
+            <h2>Checkout</h2>
+            
+            <div class="checkout-steps">
+                <div class="step step1 active">
+                    <h3>Shipping Information</h3>
+                    <form id="shipping-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <input type="text" id="full-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="city">City</label>
+                            <input type="text" id="city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="zip">ZIP Code</label>
+                            <input type="text" id="zip" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <button type="button" class="btn next-btn">Proceed to Payment</button>
+                    </form>
+                </div>
+                
+                <div class="step step2">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" id="credit-card" name="payment" checked>
+                            <label for="credit-card">Credit Card</label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="paypal" name="payment">
+                            <label for="paypal">PayPal</label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="cod" name="payment">
+                            <label for="cod">Cash on Delivery</label>
+                        </div>
+                    </div>
+                    <div class="credit-card-details">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiry">Expiry Date</label>
+                                <input type="text" id="expiry" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-actions">
+                        <button type="button" class="btn back-btn">Back</button>
+                        <button type="button" class="btn pay-btn">Pay Now</button>
+                    </div>
+                </div>
+                
+                <div class="step step3">
+                    <div class="order-confirmation">
+                        <img src="svg/checkmark.svg" alt="Success" class="success-icon">
+                        <h3>Payment Verified!</h3>
+                        <p>Your order has been placed successfully.</p>
+                        
+                        <div class="order-summary">
+                            <h4>Order Details</h4>
+                            <div id="order-items"></div>
+                            <div class="order-total">
+                                <span>Total:</span>
+                                <span id="order-total-amount">₹0.00</span>
+                            </div>
+                        </div>
+                        
+                        <div class="shipping-info">
+                            <h4>Shipping To:</h4>
+                            <p id="shipping-details"></p>
+                        </div>
+                        
+                        <button type="button" class="btn done-btn">Done</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="home"></div>
+    <div class="intro">
+        <div class="wrapper">
+            <span class="icon-close"><img class="icon2" src="svg/close.svg" alt="close"></span>
+            <div class="main-box">
+                <div class="log">
+                    <div class="log-title">
+                        <h2>Login</h2>
+                        <p>Plese Login To Use The Platform</p>
+                    </div>
+                    <form action="#">
+                        <div class="input-box">
+                            <span class="icon1"><img class="icon2" src="svg/email.svg" alt="email"></span>
+                            <input type="email" required>
+                            <label>Email</label>
+                        </div>
+                        <div class="input-box">
+                            <span class="icon1"><img class="icon2" src="svg/key.svg" alt="key"></span>
+                            <input type="password" required>
+                            <label>Password</label>
+                        </div>
+                        <div class="forget">
+                            <label><input type="checkbox">
+                            Remember Me</label>
+                            <a href="#">Forget Password?</a>
+                        </div>
+                        <button type="submit" class="btn">Login</button>
+                        <div class="reg-link">
+                            <p>Don't Have An Account?<a href="#" class="reg-link">Register</a></p>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="register">
+                    <div class="log-title">
+                        <h2>Register</h2>
+                        <p>Plese Provide The Following To Verify Your Identity</p>
+                    </div>
+                    <form action="#">
+                        <div class="input-box">
+                            <input type="text" required>
+                            <label>Full Name</label>
+                        </div>
+                        <div class="input-box">
+                            <span class="icon1"><img class="icon2" src="svg/email.svg" alt="email"></span>
+                            <input type="email" required>
+                            <label>Email</label>
+                        </div>
+                        <div class="input-box">
+                            <span class="icon1"><img class="icon2" src="svg/key.svg" alt="key"></span>
+                            <input type="password" required>
+                            <label>Password</label>
+                        </div>
+                        <div class="forget">
+                            <label><input type="checkbox">
+                            I agree to the terms and conditions</label>
+                        </div>
+                        <button type="submit" class="btn">Register</button>
+                        <div class="reg-link">
+                            <p>Already Have An Account?<a href="#" class="log-link">Login</a></p>
+                        </div>
+                    </form>
+                </div>
+                <div class="profile">
+                    <div class="log-title">
+                        <h2>Your Profile</h2>
+                        <p>Welcome to Carpe & Vincit</p>
+                    </div>
+                    <div class="profile-content">
+                        <div class="profile-info">
+                            <div class="info-item">
+                                <span>Full Name:</span>
+                                <p id="profile-name">John Doe</p>
+                            </div>
+                            <div class="info-item">
+                                <span>Email:</span>
+                                <p id="profile-email">john@example.com</p>
+                            </div>
+                            <div class="info-item">
+                                <span>Member Since:</span>
+                                <p id="profile-date">January 2025</p>
+                            </div>
+                        </div>
+                        <button class="btn logout-btn">Logout</button>
+                    </div>
+                </div>
+            </div>
+            <div class="media-options">
+                <a href="#">
+                    <span class="icon1"><img class="icon2" src="svg/google.svg" alt="google"></span>
+                    <span>Login With Google</span>
+                </a>
+            </div>
+        </div>
+        <h1>Carpe & Vincit</h1>
+        <h3>Seize and Conquer with Style</h3>
+        <h4>Discover the best of you</h4>
+    </div>
+    <div class="product1">
+        <h1>Featured Products</h1>
+        <p>Suits You The Best</p>
+        <div class="pro-container">
+            <div class="pro">
+                <img src="images/model2.png" alt="suit1">
+                <div class="des">
+                    <span>Wrogn</span>
+                    <h5>Lavender Hoodie</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹500.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model3.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Knitted Fabric Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹700.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model4.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Woolen Stripes T-shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model5.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Zero-Gravity T-shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model6.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Flower Long Frock</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model7.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Wollen Comfy Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model8.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Denim White Fusion</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹1000.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model9.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Zebra Stripe Frock</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div id="banner">
+        <h3>Offers</h3><br>
+        <h1>70% Special Offer on Selected Premium Products</h1>
+    </div>
+    <div class="product1">
+        <h1>New Arrivals</h1>
+        <p>Get Into The Trend</p>
+        <div class="pro-container">
+            <div class="pro">
+                <img src="images/model10.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Classic Blue Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model11.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Oversized T-shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model12.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Slim Fit Pants</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model13.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Light Blue Office</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model14.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Trend Frock</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model15.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Casual Set Wear</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model16.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Pyjama</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/model17.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Long Frock</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div class="product1" id="man">
+        <h1>MAN</h1>
+        <p>Get Into The Trend</p>
+        <div class="pro-container">
+            <div class="pro">
+                <img src="images/m1.png" alt="suit1">
+                <div class="des">
+                    <span>Wrogn</span>
+                    <h5>Blue Shirt Stripped</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹500.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m2.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Checked Fabric Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹700.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m3.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Desgner Flower Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m4.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Open Type Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m5.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Styling T-Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m6.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Designer Elegancy Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m7.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Woolen Knitted Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹1000.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/m8.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Hole Checked Shirt</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div class="product1" id="woman">
+        <h1>WOMAN</h1>
+        <p>Style With Comfort</p>
+        <div class="pro-container">
+            <div class="pro">
+                <img src="images/w1.png" alt="suit1">
+                <div class="des">
+                    <span>Wrogn</span>
+                    <h5>Red Top & Palazo</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹500.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w2.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Casual Yellow Dress</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹700.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w3.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Blue White Stripped Salwar</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w4.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Trending Chudithar</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w5.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Modern Attire Walle</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w6.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Elegant Top</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w7.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Simple Top</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹1000.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/w8.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Purple Patterned Chudithar</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div class="product1" id="essential">
+        <h1>ACCESSORIES</h1>
+        <p>Fix Yourself</p>
+        <div class="pro-container">
+            <div class="pro">
+                <img src="images/e1.png" alt="suit1">
+                <div class="des">
+                    <span>Wrogn</span>
+                    <h5>Dual Design Ring</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹500.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e2.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Patterned Earing</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹700.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e3.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Made Special Chain</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e4.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Party Styling</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e5.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Stone Bracelet</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e6.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Eye Brushes</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e7.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Rosemary Fusion</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹1000.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+            <div class="pro">
+                <img src="images/e8.png" alt="suit1">
+                <div class="des">
+                    <span>Nike</span>
+                    <h5>Blue Berry Fusion</h5>
+                    <div class="star">
+                        <ul>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                            <li><img src="svg/star.svg" alt="star"></li>
+                        </ul>
+                    </div>
+                    <p>Price: ₹300.00</p>
+                    <a  href="addcart" class="cart"><img src="svg/addcart.svg" alt="addcart"></a>
+                </div>
+            </div>
+        </div>    
+    </div>
+    <div id="newsletter">
+        <div>
+            <h4>Subscribe for Newsletters</h4>
+            <p>Get E-mail Updates About Our Latest Products.</p>
+        </div>
+        <div class="form">
+            <input type="email" id="newsletterEmail" placeholder="Enter Your Email">
+            <button id="newsletterBtn">Subscribe</button>
+        </div>
+    </div>
+    <div id="footer">
+        <div class="col">
+            <img style="width:150px;height:100px" class="logo" src="images/logo.png" alt="logo">
+            <h4>Contact</h4>
+            <address>
+                <p>Carpe & Vincit - A Unit Of Fashion Limited</p>
+                <p>No.68 Perundurai Road,</p>
+                <p>Near To Reliance Mall,</p>
+                <p>Erode - 638011</p>
+                <p>Phone:38485 56783</p>
+                <p>Email: CarpeVincit@gmail.com</p>
+            </address>
+            <div class="follow" id="align">
+                <h4>Follow Us</h4>
+                <ul>
+                    <li><a href="https://www.facebook.com/" target="_blank"><img src="svg/facebook.svg" alt="facebook"></a></li>
+                    <li><a href="https://www.instagram.com/" target="_blank"><img src="svg/instagram.svg" alt="instagram"></a></li>
+                    <li><a href="https://x.com/?lang=en-in" target="_blank"><img src="svg/twitter.svg" alt="twitter"></a></li>
+                    <li><a href="https://in.linkedin.com/" target="_blank"><img src="svg/linkedin.svg" alt="linkedin"></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col">
+            <h4>Information</h4>
+            <ul>
+                <li><a href="#" class="popup-link" data-popup="aboutPopup">About Us</a></li>
+                <li><a href="#" class="popup-link" data-popup="privacyPopup">Privacy Policy</a></li>
+                <li><a href="#" class="popup-link" data-popup="termsPopup">Terms & Conditions</a></li>
+                <li><a href="#" onclick="scrollToSection('contact');return false;">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="col">
+            <h4>Install Apps</h4>
+            <div class="row">
+                <li><a href="https://play.google.com/store/games?device=windows&pli=1" alt="playstore" target="_blank"><img src="svg/playstore.svg" alt="playstore"></a></li>
+                <li><a href="https://www.apple.com/app-store/" target="_blank"><img src="svg/appstore.svg" alt="appstore"></a></li>
+            </div>
+            <p>Secured Payment Gateway</p>
+            <img style="width:200px;height:50px;" src="images/payment.png" alt="payment">
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Carpe & Vincit. All Rights Reserved.</p>
+        </div>
+    </div>
+    <div class="popup-container" id="aboutPopup">
+        <div class="popup-content">
+            <span class="popup-close">&times;</span>
+            <h2>About Carpe & Vincit</h2>
+            <br>
+            <pre>
+        Carpe & Vincit is a premier fashion brand dedicated to helping 
+        you seize and conquer your style. Founded in 2025, we offer 
+        high-quality clothing for men and women with a focus on comfort, 
+        durability, and contemporary design.
+
+        Our mission is to empower individuals to express their unique
+        personalities through fashion while maintaining sustainable and
+        ethical production practices
+
+        In order to achieve this goal, we shall develop a comprehensive 
+        understanding of their needs,strive to win their confidence, and
+        offer them best-in-class products and services at affordable 
+        prices.
+
+        We shall always be in the forefront of fashion and services by 
+        anticipating and exceeding the expectations of our customers.
+
+        We will continue to scale new heights of excellence through 
+        teamwork. Our leadership will be the product of our styling, 
+        quality and service consciousness. We will continue to scale new 
+        heights of excellence through teamwork, in an atmosphere that 
+        encourages creativity and innovativeness.
+
+        It is our policy to satisfy our customers with the range, quality
+        and value of the products we offer. However, if they are 
+        dissatisfied with any item that they might have purchased
+        we would take the necessary measures to assist them.
+            </pre>
+        </div>
+    </div>
+    <div class="popup-container" id="privacyPopup">
+        <div class="popup-content">
+            <span class="popup-close">&times;</span>
+            <h2>Privacy Policy</h2>
+            <pre>
+    
+    This Privacy Policy (“Policy“) is an ‘electronic record’ as 
+    contemplated under section 2(t) of the Information Technology Act,
+    2000 and the rules thereunder. This Policy being an electronic 
+    record is generated by a computer system and does not require 
+    any physical or digital signature.
+    
+    INTRODUCTION
+    The website www.carpevincit.com ("Website") is operated by Trent 
+    Limited, a company incorporated under the Indian Companies Act
+    1913 ("Trent") having its registered office at Bombay House, 
+    24 Homi Modi Street, Mumbai - 400001.
+    
+    This Policy establishes the terms and conditions, through which 
+    Trent intends to convey the manner in which the User’s 
+    information is collated and used by Trent while providing the 
+    services of the Website. When using the Website, each time the 
+    Users provide Trent with, or it is necessary for Trent to 
+    access any kind of information which, due to their characteristics,
+    allows Trent to identify the User, such as User’s name, surname, 
+    email address, billing or shipping address, telephone number, type
+    of device or credit or debit card number, etc. (hereinafter, 
+    "Personal Data”), whether for purposes of browsing, purchasing 
+    our products or using our services or functionalities, the User
+    will be subject to this Policy, Use and Purchase Conditions and 
+    other documents cited therein (jointly "the Terms and Conditions") 
+        
+    which are applicable at all times and should be reviewed to ensure
+    you agree with them.
+    
+        
+            </pre>
+        </div>
+    </div>
+    <div class="popup-container" id="termsPopup">
+        <div class="popup-content">
+            <span class="popup-close">&times;</span>
+            <h2>Terms & Conditions</h2>
+            <pre>
+        1. ELIGIBILITY:
+        User should have completed 18 years of age and be competent to 
+        enter into a contract under Indian contract law. If User is 
+        under 18 years of age who is intending to avail the services 
+        of the Website, should do so through its legal guardian in 
+        accordance with applicable laws.
+
+        If User is using the Website on behalf of any corporation, 
+        company, institution, association or other entity, the User 
+        should be authorized by such corporation, company, institution,
+        association or other entity to use and access the Website. 
+        Trent reserves the right to refuse access to use the services 
+        offered at the Website to new User or to terminate access granted 
+        to existing User/ Users at any time without according any reasons 
+        for doing so.
+        
+        2. USER ACCOUNT:
+        User may be required to register and set up an account (“Account”) 
+        for using the Website by furnishing all relevant information 
+        relating to the User, as sought on the Website. User shall be solely 
+        responsible for the confidentiality of its User Id and Password. 
+        User shall be solely responsible for the accuracy and correctness 
+        of all such details/information given by User during registration. 
+        If Trent has a reason to doubt the correctness of any details/
+        information furnished by User or in case any information furnished 
+        by User is found incorrect, false or misleading then the Company 
+        shall be entitled to cancel or suspend the registration of User 
+        permanently or for such period as Trent deems fit. The relevant 
+        information or personal details that User provides Trent shall 
+        be processed in accordance with the Data Protection Policies. 
+        When the User uses this Website, the User agrees to the 
+        processing of the information and details and the User states
+        that all information and details provided are true and correspond 
+        to reality. The User can create one Account only and it is not 
+        permitted to transfer or interchange such Account to any other 
+        person.
+                </pre>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
